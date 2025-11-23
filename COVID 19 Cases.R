@@ -7,7 +7,7 @@ library(dplyr)
 library(ggplot2)
 
 # My Google Cloud project ID
-project_id <- "covid-19-467521"
+project_id <- "Insert Your BigQuery Project ID Here"
 
 # SQL query pulling up COVID-19 data for Chicago, Portland, and Boise Metro areas
 sql <- "
@@ -35,7 +35,7 @@ SELECT
     ), 0
   ) * 100 AS `Death Rate of Change`
 
-FROM `covid-19-467521.the_new_york_times_us_coronavirus_database.us_counties`
+FROM `bigquery-public-data.covid19_nyt.us_counties`
 
 WHERE
       (state_name = 'Illinois'  AND county IN ('DuPage','Cook','Grundy','McHenry','DeKalb','Kane','Kendall','Lake','Will'))
@@ -166,3 +166,4 @@ ggplot(boise_cases, aes(x = Date)) +
     caption = "Source: The New York Times"
   ) +
   theme_minimal()
+
